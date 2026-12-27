@@ -1,0 +1,44 @@
+{
+  "name": "pocket-cloud-civic-voice",
+  "version": "1.0.0",
+  "description": "Talk to your AI, turn lazy opinions into real letters to Congress via Democracy.io — zero-dep MCP server, CLI, stance bank, and agent skill pack.",
+  "license": "MIT",
+  "author": "tekjanson",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tekjanson/pocket-cloud-civic-voice.git"
+  },
+  "homepage": "https://github.com/tekjanson/pocket-cloud-civic-voice#readme",
+  "bugs": {
+    "url": "https://github.com/tekjanson/pocket-cloud-civic-voice/issues"
+  },
+  "keywords": [
+    "democracy-io",
+    "mcp",
+    "civic-tech",
+    "congress",
+    "ai-skills",
+    "pocket-cloud",
+    "model-context-protocol",
+    "voice"
+  ],
+  "bin": {
+    "civic-voice": "./bin/civic-voice.js",
+    "civic-voice-mcp": "./bin/civic-voice-mcp.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "mcp": "node bin/civic-voice-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "mcp/",
+    "skills/",
+    "LICENSE",
+    "README.md"
+  ]
+}
