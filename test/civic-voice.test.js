@@ -187,6 +187,27 @@ describe("store", () => {
     fs.writeFileSync(store.localVoicePath, "# Local Voice\nBe concise.", "utf8");
     assert.equal(store.readVoiceGuide().kind, "local-voice-md");
 
+    // Democracy.io matches[] envelope unwrapping
+    const matchClient = {
+      async findLegislators() {
+        return {
+          matches: [
+            {
+              address: "800 Massachusetts Ave, Cambridge MA 02139",
+              district: "MA-7",
+              address_token: "tok-match-99",
+              legislators: [{ bioguide_id: "P000617", name: "Rep. Ayanna Pressley" }],
+            },
+          ],
+        };
+      },
+    };
+    const unwrapped = await store.ensureFreshLegislators(matchClient, { force: true });
+    assert.equal(unwrapped.address_token, "tok-match-99");
+    assert.equal(unwrapped.district, "MA-7");
+    assert.equal(unwrapped.normalizedAddress, "800 Massachusetts Ave, Cambridge MA 02139");
+    assert.equal(unwrapped.legislators[0].bioguide_id, "P000617");
+
     fs.rmSync(dir, { recursive: true, force: true });
   });
 });

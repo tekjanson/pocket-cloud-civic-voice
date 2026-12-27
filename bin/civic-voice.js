@@ -255,7 +255,8 @@ async function main() {
       : await store.ensureFreshLegislators(client, { force: refresh });
 
     if (asJson) return console.log(JSON.stringify(result, null, 2));
-    const list = Array.isArray(result && result.legislators) ? result.legislators : [];
+    const primary = result && Array.isArray(result.matches) && result.matches[0] ? result.matches[0] : result;
+    const list = Array.isArray(primary && primary.legislators) ? primary.legislators : [];
     for (const leg of list) {
       console.log(`  ${leg.bioguide_id}  ${leg.name} (${leg.party}, ${leg.seat}) — ${leg.phone || "no phone"}`);
     }
